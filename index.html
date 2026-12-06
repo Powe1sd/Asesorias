@@ -909,6 +909,7 @@
             padding: 36px 16px 20px;
             border-top: 1px solid rgba(255, 0, 0, 0.25);
             margin-top: 20px;
+            position: relative;
         }
 
         .cyber-footer p {
@@ -922,6 +923,17 @@
             font-family: 'Orbitron', sans-serif;
             font-weight: 600;
             letter-spacing: 1px;
+        }
+
+        .fecha-actual {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 0.5px;
+            opacity: 0.85;
         }
 
         .triangle-container {
@@ -1600,6 +1612,9 @@
                 <div class="luz azul"></div>
                 <div class="tronco"></div>
             </div>
+
+            <!-- Fecha actual (abajo a la derecha) -->
+            <p class="fecha-actual">6 de diciembre de 2026</p>
         </footer>
     </div>
 

@@ -950,6 +950,113 @@
             text-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
         }
 
+        /* ========== ARBOLITO DE NAVIDAD (pequeño) ========== */
+        .arbolito-navidad {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 28px auto 8px;
+            position: relative;
+            width: 70px;
+            height: 95px;
+        }
+
+        .arbolito-navidad .estrella {
+            font-size: 18px;
+            color: #ffd700;
+            text-shadow: 0 0 8px #ffd700, 0 0 14px rgba(255, 215, 0, 0.7);
+            animation: twinkle 1.6s ease-in-out infinite;
+            z-index: 2;
+            line-height: 1;
+            margin-bottom: -2px;
+        }
+
+        .arbolito-navidad .copa {
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 22px solid #1a7a3a;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 0 6px rgba(0, 180, 80, 0.45));
+        }
+
+        .arbolito-navidad .copa::before {
+            content: "";
+            position: absolute;
+            top: 14px;
+            left: -22px;
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-bottom: 26px solid #1e8c42;
+        }
+
+        .arbolito-navidad .copa::after {
+            content: "";
+            position: absolute;
+            top: 30px;
+            left: -26px;
+            width: 0;
+            height: 0;
+            border-left: 26px solid transparent;
+            border-right: 26px solid transparent;
+            border-bottom: 30px solid #228b45;
+        }
+
+        .arbolito-navidad .tronco {
+            width: 10px;
+            height: 14px;
+            background: #5c3317;
+            border-radius: 2px;
+            margin-top: 48px;
+            box-shadow: 0 0 4px rgba(0,0,0,0.4);
+        }
+
+        /* Luces del árbol */
+        .arbolito-navidad .luz {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        .arbolito-navidad .luz.roja {
+            background: #ff2222;
+            box-shadow: 0 0 6px #ff0000, 0 0 10px rgba(255,0,0,0.7);
+            animation: blink 1.4s ease-in-out infinite;
+        }
+        .arbolito-navidad .luz.dorada {
+            background: #ffd700;
+            box-shadow: 0 0 6px #ffd700, 0 0 10px rgba(255,215,0,0.7);
+            animation: blink 1.8s ease-in-out infinite 0.3s;
+        }
+        .arbolito-navidad .luz.azul {
+            background: #4fc3f7;
+            box-shadow: 0 0 6px #1e90ff, 0 0 10px rgba(30,144,255,0.6);
+            animation: blink 1.5s ease-in-out infinite 0.6s;
+        }
+
+        .arbolito-navidad .luz:nth-child(3) { top: 28px; left: 22px; }
+        .arbolito-navidad .luz:nth-child(4) { top: 42px; left: 38px; }
+        .arbolito-navidad .luz:nth-child(5) { top: 38px; left: 12px; }
+        .arbolito-navidad .luz:nth-child(6) { top: 55px; left: 28px; }
+        .arbolito-navidad .luz:nth-child(7) { top: 52px; left: 8px; }
+        .arbolito-navidad .luz:nth-child(8) { top: 58px; left: 48px; }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.25); opacity: 0.75; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
         /* Hidden nativo */
         [hidden] {
             display: none !important;
@@ -1480,6 +1587,19 @@
 
             <!-- Firma final en ROJO PURO -->
           <p class="firma-texto">Brahyan Rubio</p>
+
+            <!-- Arbolito de Navidad pequeño -->
+            <div class="arbolito-navidad" title="¡Feliz Navidad!">
+                <div class="estrella">★</div>
+                <div class="copa"></div>
+                <div class="luz roja"></div>
+                <div class="luz dorada"></div>
+                <div class="luz azul"></div>
+                <div class="luz roja"></div>
+                <div class="luz dorada"></div>
+                <div class="luz azul"></div>
+                <div class="tronco"></div>
+            </div>
         </footer>
     </div>
 

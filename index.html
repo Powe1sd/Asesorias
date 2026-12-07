@@ -930,10 +930,11 @@
             bottom: 12px;
             right: 16px;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             color: var(--text-dim);
-            letter-spacing: 0.5px;
-            opacity: 0.85;
+            letter-spacing: 0.4px;
+            opacity: 0.9;
+            white-space: nowrap;
         }
 
         .triangle-container {
@@ -1613,8 +1614,8 @@
                 <div class="tronco"></div>
             </div>
 
-            <!-- Fecha actual (abajo a la derecha) -->
-            <p class="fecha-actual">6 de diciembre de 2026</p>
+            <!-- Fecha y hora actual en tiempo real (Colombia) -->
+            <p class="fecha-actual" id="fechaActual">Cargando fecha...</p>
         </footer>
     </div>
 
@@ -1714,6 +1715,49 @@
                     closeLightbox();
                 }
             });
+        })();
+
+        // ========== FECHA Y HORA EN TIEMPO REAL (Colombia UTC-5) ==========
+        (function () {
+            const el = document.getElementById('fechaActual');
+            if (!el) return;
+
+            const meses = [
+                'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+                'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+            ];
+
+            function actualizarFechaHora() {
+                // Hora de Colombia (America/Bogota)
+                const ahora = new Date();
+                const opciones = {
+                    timeZone: 'America/Bogota',
+                    year: 'numeric',
+                    month: 'numeric',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+
+                const formatter = new Intl.DateTimeFormat('es-CO', opciones);
+                const partes = formatter.formatToParts(ahora);
+
+                const dia = partes.find(p => p.type === 'day').value;
+                const mesNum = parseInt(partes.find(p => p.type === 'month').value, 10);
+                const anio = partes.find(p => p.type === 'year').value;
+                const hora = partes.find(p => p.type === 'hour').value;
+                const minuto = partes.find(p => p.type === 'minute').value;
+                const segundo = partes.find(p => p.type === 'second').value;
+
+                const mesNombre = meses[mesNum - 1];
+
+                el.textContent = `${dia} de ${mesNombre} de ${anio} · ${hora}:${minuto}:${segundo} (Colombia)`;
+            }
+
+            actualizarFechaHora();
+            setInterval(actualizarFechaHora, 1000);
         })();
     </script>
 </body>
